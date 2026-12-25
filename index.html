@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f6f1">
+<title>Quote Studio for Videographers</title>
+<meta name="description" content="Estimate production time, expenses and fees for video projects with editable example rates.">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="studio.css">
+<script defer src="model.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body>
+<header>
+ <div class="shell header">
+  <button class="brand" data-action="builder"><img src="mark.svg" alt="">quote studio</button>
+  <nav aria-label="Workspace">
+   <button class="on" id="navBuild" data-action="builder"><i data-icon="panel"></i>Quote builder</button>
+   <button id="navSaved" data-action="saved"><i data-icon="folder"></i>Saved quotes <span id="count" hidden></span></button>
+   <button data-action="settings"><i data-icon="sliders"></i>Rate settings</button>
+  </nav>
+  <button class="identity" id="sample" data-action="settings" aria-label="Customize sample rates">Sample rates</button>
+ </div>
+</header>
+<main class="shell" id="builder">
+ <div class="headline between">
+  <div>
+   <div class="headingLine"><h1><button data-action="rename" aria-label="Name this quote"><span id="name">new quote</span><i data-icon="pencil"></i></button></h1></div>
+   <span id="status" class="muted"></span>
+  </div>
+  <div class="actions">
+   <button class="btn flat" data-action="reset"><i data-icon="reset"></i>Reset</button>
+   <button class="btn" data-action="save"><i data-icon="bookmark"></i>Save quote</button>
+  </div>
+ </div>
+ <div id="categories" class="tabs" role="group" aria-label="Select a project type"></div>
+ <div class="workspace">
+  <div class="left">
+   <section class="card scope">
+    <div class="between cardHead"><h2>Project <em>scope</em></h2><div id="presetBox"></div></div>
+    <div id="controls"></div>
+    <div id="timing"></div>
+   </section>
+   <div id="additional"></div>
+   <button data-action="checklist" class="checkcall"><i data-icon="checklist"></i>Discovery call checklist<i data-icon="chevron"></i></button>
+  </div>
+  <div class="right">
+   <section class="card summary">
+    <div class="hero">
+     <div class="art" aria-hidden="true" id="art"></div>
+     <div class="heroContent">
+      <div class="heroTitle">Recommended quote <button class="info" data-action="math" aria-label="How the quote is calculated"><i data-icon="info"></i></button></div>
+      <div class="numberRow"><output id="price" aria-live="polite"></output><small id="per"></small><button class="copyPrice" data-action="copyAmount" title="Copy amount" aria-label="Copy amount"><i data-icon="copy"></i></button></div>
+      <div id="metrics"></div>
+     </div>
+    </div>
+    <div class="breakdown">
+     <div class="between"><h3>Price <em>breakdown</em></h3><button class="link" data-action="math">View math</button></div>
+     <div class="stack" id="bar"></div>
+     <div id="amounts"></div>
+     <div id="payment"></div>
+     <button class="btn primary full" data-action="preview"><i data-icon="file"></i>Preview quote</button>
+    </div>
+   </section>
+   <div class="card budget">
+    <div class="between"><label for="budget">Client budget</label><div id="budgetInput"></div></div>
+    <p id="budgetNote"></p><div id="fits"></div>
+   </div>
+   <button class="reference" data-action="settings" id="ref"></button><p class="localnote">Fictional sample projects. Drafts and rates stay in this browser. Use Print / Save PDF for a portable copy.</p>
+  </div>
+ </div>
+</main>
+<main class="shell" id="history" hidden>
+ <div class="headline between"><div><h1>saved quotes</h1><span class="muted">Saved in this browser on this device.</span></div><button class="btn primary" data-action="new"><i data-icon="plus"></i>New quote</button></div>
+ <div id="list"></div>
+</main>
+<div class="mobileTotal" id="mobileTotal"><div><small>Recommended quote</small><strong id="mPrice"></strong></div><button class="btn" data-action="math" aria-label="View breakdown"><i data-icon="pie"></i></button><button class="btn primary" data-action="preview">Preview quote</button></div>
+<dialog id="modal" aria-labelledby="modalTitle"><div id="modalContent"></div></dialog>
+<div id="toast" role="status"></div>
+<div id="printArea"></div>
+</body>
+</html>
